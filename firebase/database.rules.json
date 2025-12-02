@@ -1,0 +1,28 @@
+{
+    "rules": {
+        "driverLocations": {
+            "$driverId": {
+                ".read": "auth != null",
+                ".write": "auth != null && auth.uid == $driverId"
+            }
+        },
+        "activeRides": {
+            "$rideId": {
+                ".read": "auth != null",
+                ".write": "auth != null"
+            }
+        },
+        "rideRequests": {
+            "$driverId": {
+                ".read": "auth != null && auth.uid == $driverId",
+                ".write": "auth != null"
+            }
+        },
+        "onlineDrivers": {
+            "$driverId": {
+                ".read": "auth != null",
+                ".write": "auth != null && auth.uid == $driverId"
+            }
+        }
+    }
+}
